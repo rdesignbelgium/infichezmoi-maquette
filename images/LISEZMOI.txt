@@ -1,5 +1,0 @@
-Déposez ici les photos du site :
-- accueil.jpg : une infirmière au domicile d une patiente
-- soins.jpg : un soin réalisé à domicile
-- equipe.jpg : l équipe au complet
-Format paysage 4/3 conseillé, 1600 px de large.
