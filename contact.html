@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Contact – InfiChezMoi</title>
+<meta name="description" content="Contactez vos infirmières à domicile à Bruxelles, 24h/24 et 7j/7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap entete">
+<a class="logo" href="index.html">Infi<span>ChezMoi</span></a>
+<nav class="menu" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="soins.html">Nos soins</a><a href="equipe.html">Notre équipe</a><a href="zone.html">Zone desservie</a><a class="appel" href="contact.html">Appeler [TÉLÉPHONE]</a></nav>
+</header>
+<main>
+<section class="wrap titre-page"><p class="surtitre">Contact</p><h1>Appelez-nous, de jour comme de nuit.</h1><p class="chapo">Nous répondons 24h/24 et 7j/7.</p></section>
+<section class="wrap contact">
+<div class="contact-infos">
+<p class="tel">[TÉLÉPHONE]</p>
+<p>Joignable 24h/24 et 7j/7.</p>
+<p>E-mail : [ADRESSE E-MAIL]</p>
+<p>Zone : Bruxelles et périphérie. <a href="zone.html">Voir les communes</a></p>
+<p class="note"><b>En cas d'urgence vitale, appelez le 112.</b></p>
+</div>
+<form class="formulaire" onsubmit="event.preventDefault();document.getElementById('f-info').textContent='Maquette : le formulaire sera actif sur le site final.';">
+<h2 style="font-size:24px">Être rappelé</h2>
+<div class="champ"><label for="f-nom">Nom et prénom</label><input id="f-nom" type="text" autocomplete="name"></div>
+<div class="champ"><label for="f-tel">Téléphone</label><input id="f-tel" type="tel" autocomplete="tel"></div>
+<div class="champ"><label for="f-commune">Commune</label><input id="f-commune" type="text" autocomplete="address-level2"></div>
+<div class="champ"><label for="f-soin">Soin souhaité</label><textarea id="f-soin" rows="3"></textarea></div>
+<button class="btn btn-encre" type="submit">Demander un rappel</button>
+<p id="f-info" role="status" style="color:var(--gris);font-size:15px"></p>
+</form>
+</section>
+
+</main>
+<footer class="pied">
+<div class="wrap">
+<div><b>InfiChezMoi</b><span>Infirmières à domicile à Bruxelles et en périphérie, 24h/24 et 7j/7</span></div>
+<div><a href="soins.html">Nos soins</a><a href="equipe.html">Notre équipe</a><a href="zone.html">Zone desservie</a><a href="contact.html">Contact</a></div>
+<div><span>[NOM DE LA SOCIÉTÉ] · [N° BCE]</span><span>[N° INAMI]</span><span>Site réalisé par RDESIGN Belgium</span></div>
+</div>
+</footer>
+</body>
+</html>
