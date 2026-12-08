@@ -89,7 +89,7 @@ a{color:var(--rose)}a:hover{color:var(--encre)}
 .filtre{font:inherit;font-weight:600;font-size:16px;padding:11px 20px;border-radius:999px;border:2px solid var(--bord);background:var(--blanc);color:var(--encre);cursor:pointer}
 .filtre.actif{background:var(--encre);border-color:var(--encre);color:var(--blanc)}
 .soins-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
-@media (max-width:560px){.soins-grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.soin-carte{min-height:230px}.soin-carte .face,.soin-carte .dos{padding:16px}.soin-carte .nom{font-size:15.5px}.soin-carte .face svg{width:36px;height:36px}.soin-carte .dos{font-size:14px}.soin-carte .dos .nom{display:none}}
+@media (max-width:560px){.soins-grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.soins-grille .soin-carte{min-height:262px}.soins-grille .soin-carte .face,.soins-grille .soin-carte .dos{padding:16px}.soins-grille .soin-carte .nom{font-size:15.5px}.soins-grille .soin-carte .face svg{width:36px;height:36px}.soins-grille .soin-carte .dos{font-size:14px}.soins-grille .soin-carte .dos .nom{display:none}}
 .soin-carte{position:relative;min-height:200px;border:1px solid var(--bord);border-radius:22px;background:var(--fond);color:var(--encre);font:inherit;text-align:left;padding:0;cursor:pointer;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .soin-carte[hidden]{display:none}
 .soin-carte .face,.soin-carte .dos{position:absolute;inset:0;padding:24px;display:flex;flex-direction:column;gap:10px}
