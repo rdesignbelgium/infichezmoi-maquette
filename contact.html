@@ -16,26 +16,91 @@
 <nav class="menu" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="soins.html">Nos soins</a><a href="equipe.html">Notre équipe</a><a href="zone.html">Zone desservie</a><a class="appel" href="contact.html">Appeler [TÉLÉPHONE]</a></nav>
 </header>
 <main>
-<section class="wrap titre-page"><p class="surtitre">Contact</p><h1>Appelez-nous, de jour comme de nuit.</h1><p class="chapo">Nous répondons 24h/24 et 7j/7.</p></section>
+<section class="wrap titre-page"><p class="surtitre">Contact</p><h1>Demandez un soin, de jour comme de nuit.</h1><p class="chapo">Appelez-nous ou remplissez la demande en trois étapes : nous vous rappelons.</p></section>
 <section class="wrap contact">
 <div class="contact-infos">
 <p class="tel">[TÉLÉPHONE]</p>
 <p>Joignable 24h/24 et 7j/7.</p>
 <p>E-mail : [ADRESSE E-MAIL]</p>
-<p>Zone : Bruxelles et périphérie. <a href="zone.html">Voir les communes</a></p>
+<p>Zone : les 19 communes de Bruxelles et la périphérie. <a href="zone.html">Voir les communes</a></p>
+<ul class="badges"><li>Conventionnées INAMI</li><li>Pris en charge par la mutuelle</li><li>Aucun ticket modérateur</li></ul>
 <p class="note"><b>En cas d'urgence vitale, appelez le 112.</b></p>
 </div>
-<form class="formulaire" onsubmit="event.preventDefault();document.getElementById('f-info').textContent='Maquette : le formulaire sera actif sur le site final.';">
-<h2 style="font-size:24px">Être rappelé</h2>
-<div class="champ"><label for="f-nom">Nom et prénom</label><input id="f-nom" type="text" autocomplete="name"></div>
-<div class="champ"><label for="f-tel">Téléphone</label><input id="f-tel" type="tel" autocomplete="tel"></div>
-<div class="champ"><label for="f-commune">Commune</label><input id="f-commune" type="text" autocomplete="address-level2"></div>
-<div class="champ"><label for="f-soin">Soin souhaité</label><textarea id="f-soin" rows="3"></textarea></div>
-<button class="btn btn-encre" type="submit">Demander un rappel</button>
-<p id="f-info" role="status" style="color:var(--gris);font-size:15px"></p>
+<form class="demande" id="demande" novalidate>
+<div class="progres"><p id="d-etape" aria-live="polite">Étape 1 sur 3</p><div class="barre"><span id="d-barre"></span></div></div>
+
+<fieldset class="etape" data-etape="1">
+<legend><h2>Pour qui est la demande ?</h2></legend>
+<div class="puces" role="radiogroup" aria-label="Pour qui est la demande"><label class="puce"><input type="radio" name="qui" value="Pour moi"><span>Pour moi</span></label><label class="puce"><input type="radio" name="qui" value="Pour un proche"><span>Pour un proche</span></label><label class="puce"><input type="radio" name="qui" value="Je suis un professionnel de santé"><span>Je suis un professionnel de santé</span></label></div>
+<h3>De quels soins avez-vous besoin ?</h3>
+<p class="aide">Plusieurs choix possibles.</p>
+<div class="puces"><label class="puce"><input type="checkbox" name="soins" value="Toilette et soins d'hygiène"><span>Toilette et soins d'hygiène</span></label><label class="puce"><input type="checkbox" name="soins" value="Préparation de médicaments"><span>Préparation de médicaments</span></label><label class="puce"><input type="checkbox" name="soins" value="Administration de traitement"><span>Administration de traitement</span></label><label class="puce"><input type="checkbox" name="soins" value="Surveillance des paramètres"><span>Surveillance des paramètres</span></label><label class="puce"><input type="checkbox" name="soins" value="Bandages, bas de contention"><span>Bandages, bas de contention</span></label><label class="puce"><input type="checkbox" name="soins" value="Soins de plaie et pansements"><span>Soins de plaie et pansements</span></label><label class="puce"><input type="checkbox" name="soins" value="Injections"><span>Injections</span></label><label class="puce"><input type="checkbox" name="soins" value="Perfusions"><span>Perfusions</span></label><label class="puce"><input type="checkbox" name="soins" value="Prise de sang à domicile"><span>Prise de sang à domicile</span></label><label class="puce"><input type="checkbox" name="soins" value="Sondage vésical"><span>Sondage vésical</span></label><label class="puce"><input type="checkbox" name="soins" value="Stomies"><span>Stomies</span></label><label class="puce"><input type="checkbox" name="soins" value="Suivi et soins des patients diabétiques"><span>Suivi et soins des patients diabétiques</span></label><label class="puce"><input type="checkbox" name="soins" value="Chimiothérapie"><span>Chimiothérapie</span></label><label class="puce"><input type="checkbox" name="soins" value="Soins palliatifs"><span>Soins palliatifs</span></label><label class="puce"><input type="checkbox" name="soins" value="Garde-malade"><span>Garde-malade</span></label><label class="puce"><input type="checkbox" name="soins" value="Aide-soignante"><span>Aide-soignante</span></label><label class="puce"><input type="checkbox" name="soins" value="Autre, ou je ne sais pas encore"><span>Autre, ou je ne sais pas encore</span></label></div>
+</fieldset>
+
+<fieldset class="etape" data-etape="2" hidden>
+<legend><h2>Où et quand ?</h2></legend>
+<div class="champ"><label for="d-commune">Commune du domicile</label><select id="d-commune" name="commune"><option value="">Choisir une commune</option><option>Anderlecht</option><option>Auderghem</option><option>Berchem-Sainte-Agathe</option><option>Bruxelles-Ville</option><option>Etterbeek</option><option>Evere</option><option>Forest</option><option>Ganshoren</option><option>Ixelles</option><option>Jette</option><option>Koekelberg</option><option>Molenbeek-Saint-Jean</option><option>Saint-Gilles</option><option>Saint-Josse-ten-Noode</option><option>Schaerbeek</option><option>Uccle</option><option>Watermael-Boitsfort</option><option>Woluwe-Saint-Lambert</option><option>Woluwe-Saint-Pierre</option><option>Périphérie bruxelloise</option></select></div>
+<h3>À partir de quand ?</h3>
+<div class="puces" role="radiogroup" aria-label="À partir de quand"><label class="puce"><input type="radio" name="quand" value="Dès que possible"><span>Dès que possible</span></label><label class="puce"><input type="radio" name="quand" value="Cette semaine"><span>Cette semaine</span></label><label class="puce"><input type="radio" name="quand" value="À une date précise"><span>À une date précise</span></label></div>
+<div class="champ" id="d-date-bloc" hidden><label for="d-date">Date souhaitée</label><input id="d-date" name="date" type="date"></div>
+<div class="champ"><label for="d-precisions">Précisions (facultatif)</label><textarea id="d-precisions" name="precisions" rows="3"></textarea></div>
+</fieldset>
+
+<fieldset class="etape" data-etape="3" hidden>
+<legend><h2>Vos coordonnées</h2></legend>
+<div class="champ"><label for="d-nom">Nom et prénom</label><input id="d-nom" name="nom" type="text" autocomplete="name"></div>
+<div class="champ"><label for="d-tel">Téléphone</label><input id="d-tel" name="tel" type="tel" autocomplete="tel"></div>
+<div class="champ"><label for="d-mail">E-mail (facultatif)</label><input id="d-mail" name="mail" type="email" autocomplete="email"></div>
+<label class="accord"><input type="checkbox" id="d-accord" name="accord"><span>J'accepte que ces informations soient utilisées pour traiter ma demande de soins.</span></label>
+</fieldset>
+
+<div class="etape fin" data-etape="4" hidden>
+<h2 tabindex="-1" id="d-merci">Merci, votre demande est prête.</h2>
+<p>Nous vous rappelons au numéro indiqué.</p>
+<dl id="d-recap" class="recap"></dl>
+<p class="note">Maquette : la demande n'est pas envoyée. L'envoi sera actif sur le site final.</p>
+</div>
+
+<p id="d-erreur" class="erreur" role="alert"></p>
+<div class="actions"><button type="button" class="btn btn-contour" id="d-retour" hidden>Retour</button><button type="button" class="btn btn-rose" id="d-suite">Continuer</button></div>
 </form>
 </section>
-
+<script>
+(function(){
+var f=document.getElementById('demande');if(!f)return;
+var etapes=[].slice.call(f.querySelectorAll('.etape')),n=1,total=3;
+var suite=document.getElementById('d-suite'),retour=document.getElementById('d-retour'),err=document.getElementById('d-erreur');
+function val(nom){var e=f.querySelector('[name="'+nom+'"]:checked');return e?e.value:'';}
+function vals(nom){return [].slice.call(f.querySelectorAll('[name="'+nom+'"]:checked')).map(function(e){return e.value;});}
+function champ(id){return document.getElementById(id).value.trim();}
+function verifier(){
+  if(n===1){if(!val('qui'))return 'Indiquez pour qui est la demande.';if(!vals('soins').length)return 'Choisissez au moins un soin.';}
+  if(n===2){if(!champ('d-commune'))return 'Choisissez la commune du domicile.';if(val('quand')==='À une date précise'&&!champ('d-date'))return 'Indiquez la date souhaitée.';}
+  if(n===3){if(!champ('d-nom'))return 'Indiquez votre nom et votre prénom.';if(champ('d-tel').replace(/\D/g,'').length<8)return 'Indiquez un numéro de téléphone valide.';if(!document.getElementById('d-accord').checked)return 'Cochez la case d\'accord pour envoyer la demande.';}
+  return '';
+}
+function ligne(dl,t,v){if(!v)return;var a=document.createElement('dt');a.textContent=t;var b=document.createElement('dd');b.textContent=v;dl.appendChild(a);dl.appendChild(b);}
+function afficher(){
+  etapes.forEach(function(e){e.hidden=+e.dataset.etape!==n;});
+  err.textContent='';
+  var fini=n>total;
+  document.getElementById('d-etape').textContent=fini?'Demande terminée':'Étape '+n+' sur '+total;
+  document.getElementById('d-barre').style.width=(fini?100:Math.round(n/total*100))+'%';
+  retour.hidden=n===1||fini;suite.hidden=fini;
+  suite.textContent=n===total?'Envoyer la demande':'Continuer';
+  if(fini){var dl=document.getElementById('d-recap');dl.innerHTML='';
+    ligne(dl,'Pour qui',val('qui'));ligne(dl,'Soins',vals('soins').join(', '));ligne(dl,'Commune',champ('d-commune'));
+    ligne(dl,'Quand',val('quand')==='À une date précise'?champ('d-date').split('-').reverse().join('/'):val('quand'));ligne(dl,'Précisions',champ('d-precisions'));
+    ligne(dl,'Nom',champ('d-nom'));ligne(dl,'Téléphone',champ('d-tel'));ligne(dl,'E-mail',champ('d-mail'));
+    document.getElementById('d-merci').focus();}
+}
+suite.addEventListener('click',function(){var m=verifier();if(m){err.textContent=m;return;}n++;afficher();f.scrollIntoView({block:'start'});});
+retour.addEventListener('click',function(){n--;afficher();});
+f.addEventListener('change',function(e){err.textContent='';if(e.target.name==='quand')document.getElementById('d-date-bloc').hidden=val('quand')!=='À une date précise';});
+f.addEventListener('submit',function(e){e.preventDefault();});
+afficher();
+})();
+</script>
 </main>
 <footer class="pied">
 <div class="wrap">
