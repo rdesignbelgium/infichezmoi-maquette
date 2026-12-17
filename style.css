@@ -144,6 +144,8 @@ a{color:var(--rose)}a:hover{color:var(--encre)}
 @media (prefers-reduced-motion:reduce){.barre span{transition:none}}
 .flottant{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:50;box-shadow:0 12px 28px -10px rgba(58,18,48,.55);border-color:var(--blanc)}
 body:has(.flottant) .pied .wrap{padding-bottom:112px}
+@media (max-width:760px){.flottant{opacity:0;visibility:hidden;animation:flottant-arrive .4s ease 6s forwards}}
+@keyframes flottant-arrive{from{opacity:0;visibility:visible;transform:translateY(12px)}to{opacity:1;visibility:visible;transform:none}}
 @media print{.flottant{display:none}}
 .pied{background:var(--encre);color:#F5D0DE;font-size:15px}
 .pied .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 48px}
